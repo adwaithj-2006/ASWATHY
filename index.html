@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday, Ashwathi! ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated dreamy pink & white background -->
+  <div class="bg-animated" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <span class="orb orb-4"></span>
+    <div class="bg-pattern"></div>
+  </div>
+
+  <!-- Continuous falling flowers, rising hearts & tap sparkles -->
+  <div id="confetti-layer" aria-hidden="true"></div>
+
+  <!-- Top Progress Bar (10 pages) -->
+  <div class="top-progress" aria-hidden="true">
+    <span class="seg active" data-go="0"></span>
+    <span class="seg" data-go="1"></span>
+    <span class="seg" data-go="2"></span>
+    <span class="seg" data-go="3"></span>
+    <span class="seg" data-go="4"></span>
+    <span class="seg" data-go="5"></span>
+    <span class="seg" data-go="6"></span>
+    <span class="seg" data-go="7"></span>
+    <span class="seg" data-go="8"></span>
+    <span class="seg" data-go="9"></span>
+  </div>
+
+  <!-- 10-Page Alternating Deck: Cover → Photo → Q → Photo → Q → Photo → Q → Photo → Q → Photo -->
+  <main class="deck" id="deck">
+    <!-- PAGE 1: Cover -->
+    <section class="page active" data-page="0" aria-label="Birthday Cover">
+      <div class="page-inner">
+        <div class="hero-card">
+          <div class="hero-badge" aria-hidden="true">🎀</div>
+          <h1>Happy Birthday,<br /><span>Ashwathi</span> <span class="heartbeat">♡</span></h1>
+          <p class="subtitle">
+            I know you hate cheesy stuff. I fell fast anyway. Good luck.
+          </p>
+          <button class="btn-primary next-trigger" type="button">
+            Just Open It <span class="arrow">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: Hanging Memories (2x2 Photo Wall) -->
+    <section class="page" data-page="1" aria-label="Hanging Memories">
+      <div class="page-inner">
+        <div class="section-heading">
+          <h2>Evidence of us</h2>
+          <p>I definitely cared more about these photos than you did ♡</p>
+        </div>
+
+        <div class="clothesline-mobile">
+          <div class="string-row">
+            <svg class="string-svg" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0,10 Q300,36 600,10" fill="none" stroke="#e49eb4" stroke-width="2.5" />
+            </svg>
+            <div class="pair-grid">
+              <figure class="hanging-frame" data-slot="line-1">
+                <span class="clip" aria-hidden="true"></span>
+                <div class="photo-slot" role="button" tabindex="0" aria-label="Photo 1">
+                  <img alt="Memory 1" hidden />
+                  <div class="placeholder"><span class="icon">📷</span></div>
+                  <button class="replace-btn" type="button" title="Change photo">✎</button>
+                </div>
+                <figcaption class="caption" contenteditable="true" spellcheck="false">me being obsessed</figcaption>
+              </figure>
+
+              <figure class="hanging-frame" data-slot="line-2">
+                <span class="clip" aria-hidden="true"></span>
+                <div class="photo-slot" role="button" tabindex="0" aria-label="Photo 2">
+                  <img alt="Memory 2" hidden />
+                  <div class="placeholder"><span class="icon">🌸</span></div>
+                  <button class="replace-btn" type="button" title="Change photo">✎</button>
+                </div>
+                <figcaption class="caption" contenteditable="true" spellcheck="false">you tolerating me</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="string-row">
+            <svg class="string-svg" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0,10 Q300,36 600,10" fill="none" stroke="#e49eb4" stroke-width="2.5" />
+            </svg>
+            <div class="pair-grid">
+              <figure class="hanging-frame" data-slot="line-3">
+                <span class="clip" aria-hidden="true"></span>
+                <div class="photo-slot" role="button" tabindex="0" aria-label="Photo 3">
+                  <img alt="Memory 3" hidden />
+                  <div class="placeholder"><span class="icon">🎀</span></div>
+                  <button class="replace-btn" type="button" title="Change photo">✎</button>
+                </div>
+                <figcaption class="caption" contenteditable="true" spellcheck="false">bare minimum smile</figcaption>
+              </figure>
+
+              <figure class="hanging-frame" data-slot="line-4">
+                <span class="clip" aria-hidden="true"></span>
+                <div class="photo-slot" role="button" tabindex="0" aria-label="Photo 4">
+                  <img alt="Memory 4" hidden />
+                  <div class="placeholder"><span class="icon">💗</span></div>
+                  <button class="replace-btn" type="button" title="Change photo">✎</button>
+                </div>
+                <figcaption class="caption" contenteditable="true" spellcheck="false">still my favorite</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: Yes/No Question 1 -->
+    <section class="page" data-page="2" aria-label="Question 1">
+      <div class="page-inner">
+        <div class="question-card" data-question="q1">
+          <div class="q-icon heartbeat" aria-hidden="true">💗</div>
+          <h2>Be honest: do you secretly like when I'm annoying about loving you?</h2>
+          <div class="yn-group">
+            <button class="yn-btn yes-btn" type="button" data-reply="Screenshot taken. No take-backs ♡">Yes (fine)</button>
+            <button class="yn-btn no-btn" type="button" data-tease="Liar. You smiled a little.">No</button>
+          </div>
+          <p class="yn-reply" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: Photo Page 1 -->
+    <section class="page" data-page="3" aria-label="Photo Page 1">
+      <div class="page-inner">
+        <div class="single-photo-wrap">
+          <figure class="hanging-frame single-frame" data-slot="solo-1">
+            <span class="clip" aria-hidden="true"></span>
+            <div class="photo-slot tall" role="button" tabindex="0" aria-label="Solo Photo 1">
+              <img alt="Special memory 1" hidden />
+              <div class="placeholder"><span class="icon">🌷</span></div>
+              <button class="replace-btn" type="button" title="Change photo">✎</button>
+            </div>
+            <figcaption class="caption big-caption" contenteditable="true" spellcheck="false">You, pretending this isn't cute</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: Yes/No Question 2 -->
+    <section class="page" data-page="4" aria-label="Question 2">
+      <div class="page-inner">
+        <div class="question-card" data-question="q2">
+          <div class="q-icon heartbeat" aria-hidden="true">🌸</div>
+          <h2>Did you realize I fell way harder and way faster than you?</h2>
+          <div class="yn-group">
+            <button class="yn-btn yes-btn" type="button" data-reply="Zero regrets. Not even one.">Yes</button>
+            <button class="yn-btn no-btn" type="button" data-tease="We both know who texted first.">No</button>
+          </div>
+          <p class="yn-reply" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 6: Photo Page 2 -->
+    <section class="page" data-page="5" aria-label="Photo Page 2">
+      <div class="page-inner">
+        <div class="single-photo-wrap">
+          <figure class="taped-frame featured single-frame" data-slot="solo-2">
+            <span class="bow" aria-hidden="true">🎀</span>
+            <div class="photo-slot tall" role="button" tabindex="0" aria-label="Solo Photo 2">
+              <img alt="Special memory 2" hidden />
+              <div class="placeholder"><span class="icon">💖</span></div>
+              <button class="replace-btn" type="button" title="Change photo">✎</button>
+            </div>
+            <figcaption class="caption big-caption" contenteditable="true" spellcheck="false">Me: smitten. You: just existing.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 7: Yes/No Question 3 -->
+    <section class="page" data-page="6" aria-label="Question 3">
+      <div class="page-inner">
+        <div class="question-card" data-question="q3">
+          <div class="q-icon heartbeat" aria-hidden="true">🎀</div>
+          <h2>Are you going to keep tolerating my overly romantic self?</h2>
+          <div class="yn-group">
+            <button class="yn-btn yes-btn" type="button" data-reply="Best decision you ever made ♡">Yes, sadly</button>
+            <button class="yn-btn no-btn" type="button" data-tease="Too late, no refunds.">No</button>
+          </div>
+          <p class="yn-reply" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 8: Scrapbook Wall -->
+    <section class="page" data-page="7" aria-label="Scrapbook Wall">
+      <div class="page-inner">
+        <div class="section-heading">
+          <h2>Still here?</h2>
+          <p>I'll stay this obsessed, even if you roll your eyes.</p>
+        </div>
+
+        <div class="scrapbook-mobile">
+          <figure class="taped-frame featured" data-slot="wall-2">
+            <span class="bow" aria-hidden="true">🎀</span>
+            <div class="photo-slot wide" role="button" tabindex="0" aria-label="Featured scrapbook photo">
+              <img alt="Featured memory" hidden />
+              <div class="placeholder"><span class="icon">💖</span></div>
+              <button class="replace-btn" type="button" title="Change photo">✎</button>
+            </div>
+            <figcaption class="caption" contenteditable="true" spellcheck="false">the nonchalant one ♡</figcaption>
+          </figure>
+
+          <div class="pair-grid compact-gap">
+            <figure class="taped-frame" data-slot="wall-1">
+              <span class="tape tape-top-left" aria-hidden="true"></span>
+              <span class="tape tape-top-right" aria-hidden="true"></span>
+              <div class="photo-slot" role="button" tabindex="0" aria-label="Scrapbook photo 1">
+                <img alt="Scrapbook memory 1" hidden />
+                <div class="placeholder"><span class="icon">🌷</span></div>
+                <button class="replace-btn" type="button" title="Change photo">✎</button>
+              </div>
+              <figcaption class="caption" contenteditable="true" spellcheck="false">my favorite human</figcaption>
+            </figure>
+
+            <figure class="taped-frame" data-slot="wall-3">
+              <span class="tape tape-center" aria-hidden="true"></span>
+              <div class="photo-slot" role="button" tabindex="0" aria-label="Scrapbook photo 3">
+                <img alt="Scrapbook memory 3" hidden />
+                <div class="placeholder"><span class="icon">🍓</span></div>
+                <button class="replace-btn" type="button" title="Change photo">✎</button>
+              </div>
+              <figcaption class="caption" contenteditable="true" spellcheck="false">0% romance, 100% mine</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 9: Yes/No Question 4 -->
+    <section class="page" data-page="8" aria-label="Question 4">
+      <div class="page-inner">
+        <div class="question-card" data-question="q4">
+          <div class="q-icon heartbeat" aria-hidden="true">💖</div>
+          <h2>Last one: am I stuck with you for every birthday after this?</h2>
+          <div class="yn-group">
+            <button class="yn-btn yes-btn" type="button" data-reply="Already planning next year's ♡">Fine, yes ♡</button>
+            <button class="yn-btn no-btn" type="button" data-tease="That button doesn't work on me.">No</button>
+          </div>
+          <p class="yn-reply" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 10: Final Photo + Birthday Finale -->
+    <section class="page" data-page="9" aria-label="Final Photo">
+      <div class="page-inner">
+        <div class="single-photo-wrap">
+          <figure class="taped-frame featured single-frame" data-slot="solo-3">
+            <span class="tape tape-top-left" aria-hidden="true"></span>
+            <span class="tape tape-top-right" aria-hidden="true"></span>
+            <div class="photo-slot square" role="button" tabindex="0" aria-label="Final Photo">
+              <img alt="Final memory" hidden />
+              <div class="placeholder"><span class="icon">💗</span></div>
+              <button class="replace-btn" type="button" title="Change photo">✎</button>
+            </div>
+            <figcaption class="caption big-caption" contenteditable="true" spellcheck="false">Happy Birthday, Ashwathi ♡</figcaption>
+          </figure>
+        </div>
+
+        <div class="finale-box">
+          <p class="finale-text">Happy Birthday, Ashwathi! <span class="heartbeat">💗</span></p>
+          <p class="finale-sub">From the guy who fell way too fast.</p>
+          <button id="clear-btn" class="link-btn" type="button">Reset</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fixed Bottom Page Navigation -->
+  <nav class="bottom-nav" aria-label="Page navigation">
+    <button id="prev-btn" class="nav-btn" type="button" aria-label="Previous page">‹</button>
+    <div class="dots" id="dots" role="tablist" aria-label="Pages">
+      <button class="dot-btn active" type="button" data-go="0" aria-label="Page 1"></button>
+      <button class="dot-btn" type="button" data-go="1" aria-label="Page 2"></button>
+      <button class="dot-btn" type="button" data-go="2" aria-label="Page 3"></button>
+      <button class="dot-btn" type="button" data-go="3" aria-label="Page 4"></button>
+      <button class="dot-btn" type="button" data-go="4" aria-label="Page 5"></button>
+      <button class="dot-btn" type="button" data-go="5" aria-label="Page 6"></button>
+      <button class="dot-btn" type="button" data-go="6" aria-label="Page 7"></button>
+      <button class="dot-btn" type="button" data-go="7" aria-label="Page 8"></button>
+      <button class="dot-btn" type="button" data-go="8" aria-label="Page 9"></button>
+      <button class="dot-btn" type="button" data-go="9" aria-label="Page 10"></button>
+    </div>
+    <button id="next-btn" class="nav-btn nav-primary" type="button" aria-label="Next page">›</button>
+  </nav>
+
+  <!-- Hidden file input -->
+  <input id="photo-input" type="file" accept="image/*" hidden />
+
+  <!-- Simple Lightbox -->
+  <div id="lightbox" class="lightbox" hidden>
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close">×</button>
+    <img id="lightbox-img" alt="Expanded memory" />
+    <p id="lightbox-caption"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
