@@ -215,7 +215,7 @@ body {
 .page {
   position: absolute;
   inset: 0;
-  padding: 28px 16px 86px;
+  padding: 28px 16px 28px;
   display: flex;
   align-items: center;
   justify-content: center;

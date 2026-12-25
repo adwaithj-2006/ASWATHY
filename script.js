@@ -44,12 +44,14 @@ function goToPage(targetIndex) {
 }
 
 function updateNavUI() {
-  prevBtn.disabled = currentPage === 0;
-  nextBtn.innerHTML = currentPage === pages.length - 1 ? "↺" : "›";
-  nextBtn.setAttribute(
-    "aria-label",
-    currentPage === pages.length - 1 ? "Replay from start" : "Next page"
-  );
+  if (prevBtn) prevBtn.disabled = currentPage === 0;
+  if (nextBtn) {
+    nextBtn.innerHTML = currentPage === pages.length - 1 ? "↺" : "›";
+    nextBtn.setAttribute(
+      "aria-label",
+      currentPage === pages.length - 1 ? "Replay from start" : "Next page"
+    );
+  }
 
   dotBtns.forEach((dot, idx) => {
     dot.classList.toggle("active", idx === currentPage);
@@ -61,14 +63,16 @@ function updateNavUI() {
   });
 }
 
-prevBtn.addEventListener("click", () => goToPage(currentPage - 1));
-nextBtn.addEventListener("click", () => {
-  if (currentPage === pages.length - 1) {
-    goToPage(0);
-  } else {
-    goToPage(currentPage + 1);
-  }
-});
+if (prevBtn) prevBtn.addEventListener("click", () => goToPage(currentPage - 1));
+if (nextBtn) {
+  nextBtn.addEventListener("click", () => {
+    if (currentPage === pages.length - 1) {
+      goToPage(0);
+    } else {
+      goToPage(currentPage + 1);
+    }
+  });
+}
 
 nextTriggers.forEach((btn) => {
   btn.addEventListener("click", () => goToPage(currentPage + 1));
