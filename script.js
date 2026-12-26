@@ -7,7 +7,6 @@ const prevBtn = document.getElementById("prev-btn");
 const nextBtn = document.getElementById("next-btn");
 const nextTriggers = document.querySelectorAll(".next-trigger");
 
-const photoInput = document.getElementById("photo-input");
 const clearBtn = document.getElementById("clear-btn");
 const confettiLayer = document.getElementById("confetti-layer");
 
@@ -17,7 +16,6 @@ const lightboxCaption = document.getElementById("lightbox-caption");
 const lightboxClose = document.getElementById("lightbox-close");
 
 let currentPage = 0;
-let activeSlotId = null;
 
 /* ===== Page-by-Page Navigation ===== */
 function goToPage(targetIndex) {
@@ -122,7 +120,7 @@ document.addEventListener("touchend", (e) => {
   }
 }, { passive: true });
 
-/* ===== Save / Restore Photos & Notes ===== */
+/* ===== Save / Restore Notes (Photos are managed in code only) ===== */
 function loadState() {
   try {
     return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
@@ -139,32 +137,11 @@ function saveState(state) {
   }
 }
 
-function applyPhoto(frame, dataUrl) {
-  const slot = frame.querySelector(".photo-slot");
-  const img = slot.querySelector("img");
-  const placeholder = slot.querySelector(".placeholder");
-
-  if (dataUrl) {
-    img.src = dataUrl;
-    img.hidden = false;
-    placeholder.hidden = true;
-    slot.classList.add("has-photo");
-  } else {
-    img.removeAttribute("src");
-    img.hidden = true;
-    placeholder.hidden = false;
-    slot.classList.remove("has-photo");
-  }
-}
-
 function restoreAll() {
   const state = loadState();
 
   document.querySelectorAll("[data-slot]").forEach((frame) => {
     const id = frame.dataset.slot;
-    if (state.photos && state.photos[id]) {
-      applyPhoto(frame, state.photos[id]);
-    }
     const caption = frame.querySelector(".caption");
     if (caption && state.captions && state.captions[id] !== undefined) {
       caption.textContent = state.captions[id];
@@ -193,40 +170,25 @@ function restoreAll() {
 document.querySelectorAll("[data-slot]").forEach((frame) => {
   const id = frame.dataset.slot;
   const slot = frame.querySelector(".photo-slot");
-  const replaceBtn = frame.querySelector(".replace-btn");
   const caption = frame.querySelector(".caption");
 
-  const openPicker = () => {
-    activeSlotId = id;
-    photoInput.value = "";
-    photoInput.click();
+  const openLightbox = () => {
+    if (!slot.classList.contains("has-photo")) return;
+    const img = slot.querySelector("img");
+    if (!img || !img.getAttribute("src")) return;
+    lightboxImg.src = img.src;
+    lightboxCaption.textContent = caption ? caption.textContent : "";
+    lightbox.hidden = false;
   };
 
-  slot.addEventListener("click", (e) => {
-    if (e.target === replaceBtn) return;
-    if (slot.classList.contains("has-photo")) {
-      const img = slot.querySelector("img");
-      lightboxImg.src = img.src;
-      lightboxCaption.textContent = caption ? caption.textContent : "";
-      lightbox.hidden = false;
-    } else {
-      openPicker();
-    }
-  });
+  slot.addEventListener("click", openLightbox);
 
   slot.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
-      openPicker();
+      openLightbox();
     }
   });
-
-  if (replaceBtn) {
-    replaceBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      openPicker();
-    });
-  }
 
   if (caption) {
     caption.addEventListener("input", () => {
@@ -236,25 +198,6 @@ document.querySelectorAll("[data-slot]").forEach((frame) => {
       saveState(state);
     });
   }
-});
-
-photoInput.addEventListener("change", () => {
-  const file = photoInput.files && photoInput.files[0];
-  if (!file || !activeSlotId) return;
-
-  const reader = new FileReader();
-  reader.onload = () => {
-    const dataUrl = reader.result;
-    const frame = document.querySelector(`[data-slot="${activeSlotId}"]`);
-    if (frame) {
-      applyPhoto(frame, dataUrl);
-      const state = loadState();
-      state.photos = state.photos || {};
-      state.photos[activeSlotId] = dataUrl;
-      saveState(state);
-    }
-  };
-  reader.readAsDataURL(file);
 });
 
 const noteBodyEl = document.querySelector(".note-body");
@@ -425,7 +368,7 @@ function startLoveMotion() {
 }
 
 clearBtn.addEventListener("click", () => {
-  if (!confirm("Reset all uploaded photos and edited notes?")) return;
+  if (!confirm("Reset all edited notes?")) return;
   localStorage.removeItem(STORAGE_KEY);
   location.reload();
 });
